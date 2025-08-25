@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild} from '@angular/core';
 import * as monaco from 'monaco-editor';
 
 @Component({
@@ -8,6 +8,7 @@ import * as monaco from 'monaco-editor';
   styleUrls: ['./monaco-editor.component.scss']
 })
 export class MonacoEditorComponent implements AfterViewInit, OnDestroy {
+
   @ViewChild('editorContainer', { static: true }) editorContainer!: ElementRef<HTMLDivElement>;
   private editorInstance?: monaco.editor.IStandaloneCodeEditor;
 
@@ -38,6 +39,10 @@ export class MonacoEditorComponent implements AfterViewInit, OnDestroy {
       skipLibCheck: true
     });
 
+    monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
+      noSemanticValidation: false,   // enable type checking
+      noSyntaxValidation: false      // enable syntax errors
+    });
     // Create editor
     this.editorInstance = monaco.editor.create(this.editorContainer.nativeElement, {
       value: `import { greet } from "my-lib";\n\nconsole.log(greet("World"));`,
